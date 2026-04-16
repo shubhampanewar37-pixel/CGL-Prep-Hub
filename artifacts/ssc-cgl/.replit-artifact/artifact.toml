@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "SSC CGL Questions"
+version = "1.0.0"
+id = "artifacts/ssc-cgl"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24545
+
+[services.development]
+run = "pnpm --filter @workspace/ssc-cgl run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ssc-cgl", "run", "build" ]
+publicDir = "artifacts/ssc-cgl/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24545"
+BASE_PATH = "/"
